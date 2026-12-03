@@ -1,5 +1,6 @@
 """Number helpers."""
 
+import statistics
 from collections.abc import Iterable
 
 
@@ -11,22 +12,10 @@ def clamp(value: float, low: float, high: float) -> float:
 
 
 def mean(values: Iterable[float]) -> float:
-    """Return the arithmetic mean of ``values``."""
-    items = list(values)
-    if not items:
-        raise ValueError("mean requires at least one value")
-    return sum(items) / len(items)
+    """Return the arithmetic mean of ``values``; raise ValueError if empty."""
+    return statistics.mean(values)
 
 
 def median(values: Iterable[float]) -> float:
-    """Return the median of ``values``.
-
-    For an even count, return the mean of the two middle values.
-    """
-    items = sorted(values)
-    if not items:
-        raise ValueError("median requires at least one value")
-    middle = len(items) // 2
-    if len(items) % 2:
-        return items[middle]
-    return (items[middle - 1] + items[middle]) / 2
+    """Return the median of ``values``; raise ValueError if empty."""
+    return statistics.median(values)
