@@ -1,3 +1,4 @@
+import math
 import unittest
 
 from pilot import clamp, mean, median
@@ -14,6 +15,11 @@ class ClampTests(unittest.TestCase):
     def test_rejects_inverted_range(self):
         with self.assertRaises(ValueError):
             clamp(1, 10, 0)
+
+    def test_rejects_nan_in_any_argument(self):
+        for args in ((math.nan, 0, 100), (50, math.nan, 100), (150, 0, math.nan)):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                clamp(*args)
 
 
 class MeanTests(unittest.TestCase):
